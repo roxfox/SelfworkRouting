@@ -16,6 +16,10 @@ Utilizzare i loader al posto delle chiamate API fatte nel selfwork precedente
 Creare altre due rotte per le viste Login e Register, all’interno
  di queste viste dovrà esserci un form per la registrazione ed uno per
   il login (attualmente questi form dovranno soltanto essere visibili ma non compiranno nessuna action */
+
+/* Aggiornare il progetto React con nuove features:
+Creare un Context in cui salvare i dati di un utente e simulare la registrazione di un utente all’interno dell’applicativo
+Fare in modo che solo un utente registrato abbia modo di visualizzare il link che permetta di accedere alla pagina dove sono presenti i post */
 function App() {
  
 

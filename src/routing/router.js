@@ -1,6 +1,9 @@
 import { createElement } from "react";
 import { createBrowserRouter } from "react-router-dom";
+
 import Layout from "../components/Layout";
+import PrivateRoute from "../components/PrivateRoute";
+
 import Home from "../pages/Home";
 import Posts from "../pages/Posts";
 import Detail from "../pages/Detail";
@@ -17,12 +20,17 @@ const router = createBrowserRouter([
         element: createElement(Home),
       },
       {
-        path: "posts",
-        element: createElement(Posts),
-      },
-      {
-        path: "posts/:id",
-        element: createElement(Detail),
+        element: createElement(PrivateRoute),
+        children: [
+          {
+            path: "posts",
+            element: createElement(Posts),
+          },
+          {
+            path: "posts/:id",
+            element: createElement(Detail),
+          },
+        ],
       },
       {
         path: "login",
