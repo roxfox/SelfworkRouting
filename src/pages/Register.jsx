@@ -19,43 +19,77 @@ const Register = () => {
             return;
         }
 
-        // Salviamo i dati nel Context
         register({
             name: name,
             email: email
         });
 
-        // Andiamo alla pagina dei post
         navigate("/posts");
     };
 
     return (
-        <div>
-            <h1>Registrazione</h1>
+        <div className="min-h-screen flex items-center justify-center bg-base-200 p-4">
 
-            <form onSubmit={handleSubmit}>
+            <div className="card bg-base-100 w-full max-w-md shadow-xl">
 
-                <input
-                    type="text"
-                    placeholder="Inserisci il nome"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    required
-                />
+                <div className="card-body">
 
-                <input
-                    type="email"
-                    placeholder="Inserisci l'email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    required
-                />
+                    <h1 className="text-3xl font-bold text-center mb-2">
+                        Registrazione
+                    </h1>
 
-                <button type="submit">
-                    Registrati
-                </button>
+                    <p className="text-center text-base-content/60 mb-4">
+                        Inserisci i tuoi dati per continuare
+                    </p>
 
-            </form>
+                    <form onSubmit={handleSubmit} className="space-y-4">
+
+                        <div className="form-control">
+                            <label className="label">
+                                <span className="label-text font-semibold">
+                                    Nome
+                                </span>
+                            </label>
+
+                            <input
+                                type="text"
+                                placeholder="Inserisci il nome"
+                                className="input input-bordered w-full"
+                                value={name}
+                                onChange={(e) => setName(e.target.value)}
+                                required
+                            />
+                        </div>
+
+                        <div className="form-control">
+                            <label className="label">
+                                <span className="label-text font-semibold">
+                                    Email
+                                </span>
+                            </label>
+
+                            <input
+                                type="email"
+                                placeholder="Inserisci l'email"
+                                className="input input-bordered w-full"
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                required
+                            />
+                        </div>
+
+                        <button
+                            type="submit"
+                            className="btn btn-primary w-full mt-4"
+                        >
+                            Registrati
+                        </button>
+
+                    </form>
+
+                </div>
+            </div>
+
         </div>
     );
 };

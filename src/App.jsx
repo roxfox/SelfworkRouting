@@ -20,6 +20,9 @@ Creare altre due rotte per le viste Login e Register, all’interno
 /* Aggiornare il progetto React con nuove features:
 Creare un Context in cui salvare i dati di un utente e simulare la registrazione di un utente all’interno dell’applicativo
 Fare in modo che solo un utente registrato abbia modo di visualizzare il link che permetta di accedere alla pagina dove sono presenti i post */
+/* 
+Applicare tailwind per lo stile del proprio progetto
+Utilizzare i componenti presenti in daisyUI per lo stile del proprio progetto*/
 function App() {
  
 
