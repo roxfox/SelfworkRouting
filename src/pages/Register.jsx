@@ -1,27 +1,25 @@
 
-import { useContext, useState } from "react";
+import { useContext } from "react";
 import { UserContext } from "../context/UserContext";
 import { useNavigate } from "react-router-dom";
+import { useForm } from "react-hook-form";
 
 const Register = () => {
 
     const { register } = useContext(UserContext);
     const navigate = useNavigate();
 
-    const [name, setName] = useState("");
-    const [email, setEmail] = useState("");
+    const {
+        register: registerField,
+        handleSubmit,
+        formState: { errors }
+    } = useForm();
 
-    const handleSubmit = (e) => {
-        e.preventDefault();
-
-        if (!name.trim() || !email.trim()) {
-            alert("Compila tutti i campi!");
-            return;
-        }
+    const onSubmit = (data) => {
 
         register({
-            name: name,
-            email: email
+            name: data.name,
+            email: data.email
         });
 
         navigate("/posts");
@@ -42,9 +40,14 @@ const Register = () => {
                         Inserisci i tuoi dati per continuare
                     </p>
 
-                    <form onSubmit={handleSubmit} className="space-y-4">
+                    <form
+                        onSubmit={handleSubmit(onSubmit)}
+                        className="space-y-4"
+                    >
 
+                        {/* CAMPO NOME */}
                         <div className="form-control">
+
                             <label className="label">
                                 <span className="label-text font-semibold">
                                     Nome
@@ -55,13 +58,27 @@ const Register = () => {
                                 type="text"
                                 placeholder="Inserisci il nome"
                                 className="input input-bordered w-full"
-                                value={name}
-                                onChange={(e) => setName(e.target.value)}
-                                required
+                                maxLength={50}
+                                {...registerField("name", {
+                                    required: "Il nome è obbligatorio",
+                                    maxLength: {
+                                        value: 50,
+                                        message: "Il nome non può superare 50 caratteri"
+                                    }
+                                })}
                             />
+
+                            {errors.name && (
+                                <p className="text-error text-sm mt-1">
+                                    {errors.name.message}
+                                </p>
+                            )}
+
                         </div>
 
+                        {/* CAMPO EMAIL */}
                         <div className="form-control">
+
                             <label className="label">
                                 <span className="label-text font-semibold">
                                     Email
@@ -72,12 +89,25 @@ const Register = () => {
                                 type="email"
                                 placeholder="Inserisci l'email"
                                 className="input input-bordered w-full"
-                                value={email}
-                                onChange={(e) => setEmail(e.target.value)}
-                                required
+                                maxLength={50}
+                                {...registerField("email", {
+                                    required: "L'email è obbligatoria",
+                                    maxLength: {
+                                        value: 50,
+                                        message: "L'email non può superare 50 caratteri"
+                                    }
+                                })}
                             />
+
+                            {errors.email && (
+                                <p className="text-error text-sm mt-1">
+                                    {errors.email.message}
+                                </p>
+                            )}
+
                         </div>
 
+                        {/* PULSANTE REGISTRAZIONE */}
                         <button
                             type="submit"
                             className="btn btn-primary w-full mt-4"
